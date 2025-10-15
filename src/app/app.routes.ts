@@ -1,3 +1,27 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { UserListComponent } from './pages/user-list/user-list.component';
+import { UserCreateComponent } from './pages/user-create/user-create.component';
+
+export const routes: Routes = [
+  {
+    path: 'users',
+    component: UserListComponent
+  },
+
+  {
+    path: 'users/create',
+    component: UserCreateComponent
+  },
+
+  {
+    path: '',
+    redirectTo: '/users',
+    pathMatch: 'full'
+  },
+
+  {
+    path: '**',
+    redirectTo: '/users'
+  }
+];
